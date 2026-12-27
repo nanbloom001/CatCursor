@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="在风车草地上养一只会追红点、滚毛线球的小猫。在便笺里打字，看它就近坐下，掏出自己的小键盘。">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#faf8ef">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<title>猫猫光标 · Cat Cursor</title>
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<noscript>请启用 JavaScript 以播放猫咪动画。</noscript>
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <defs>
+    <g id="face"><path fill="currentColor" d="M5 15 4 5Q4 1 9 4l8 6q5-1 10 0l8-6q4-3 4 2l-1 10c10 20-8 25-17 25S-5 35 5 15Z"/>
+    <g fill="#ffda6c"><ellipse cx="13.5" cy="24" rx="3.2" ry="4.9"/><ellipse cx="29.5" cy="24" rx="3.2" ry="4.9"/></g></g>
+    <g id="ginger"><path fill="#ffae50" d="M5 15 4 5Q4 1 9 4l8 6q5-1 10 0l8-6q4-3 4 2l-1 10c10 20-8 25-17 25S-5 35 5 15Z"/>
+    <path d="M15 10q3 12 3 0l5-.3q1 18 4 0" fill="#c4672a"/><g fill="#36251d"><ellipse cx="13" cy="25" rx="3.2" ry="4.9"/><ellipse cx="30" cy="25" rx="3.2" ry="4.9"/></g></g>
+    <g id="paw" fill="currentColor" stroke="none"><ellipse cx="4.5" cy="10" rx="2.4" ry="3.3" transform="rotate(-25 4.5 10)"/><ellipse cx="9.3" cy="5.5" rx="2.3" ry="3.3"/><ellipse cx="15.3" cy="5.4" rx="2.3" ry="3.3"/><ellipse cx="20" cy="10.3" rx="2.4" ry="3.3" transform="rotate(23 20 10)"/><path d="M6 15q6-10 12 0c5 7-1 7-4 6l-2-.5-2 .5c-4 1-8 0-4-6Z"/></g>
+    <path id="playmark" d="M6 4.8a1.4 1.4 0 0 1 2.1-1.2l12.1 7.2a1.4 1.4 0 0 1 0 2.4L8.1 20.4A1.4 1.4 0 0 1 6 19.2Z" fill="currentColor" stroke="none"/>
+  </defs>
+</svg>
+<header>
+  <h1 class="brand">
+    <svg viewBox="-4 -6 53 51" aria-hidden="true"><use href="#face" transform="rotate(-8 21 21)"/>
+      <path d="M39-4Q40 2 46 3Q40 4 39 10Q38 4 32 3Q38 2 39-4Z" fill="#ffb63e"/>
+      <path d="M17 31q2.4 3.6 5 0 2.4 3.6 5 0" stroke="#fff9e5" stroke-width="1.6" fill="none" stroke-linecap="round" transform="rotate(-8 21 21)"/>
+    </svg>
+    <span>猫猫光标</span><small lang="en">Cat Cursor</small>
+  </h1>
+  <nav aria-label="探索">
+    <button id="guide" aria-haspopup="dialog" title="怎么玩"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.7 2.7 0 1 1 4 2.3Q12 12 12 13.5M12 16.7v.1"/></svg><span>怎么玩</span></button>
+    <a id="open" href="studio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 17c9-2 7-7 3-8M5 9c-6 2-4 9 7 9l-3-2.5m3 2.5-3 2.5M7 5l5-2.5L17 5v6l-5 2.6L7 11Z"/><path d="m7 5 5 2.5L17 5m-5 2.5v6"/></svg>360° 转台</a>
+    <a class="repo" href="https://github.com/nanbloom001/CatCursor" aria-label="GitHub 项目仓库" target="_blank" rel="noopener noreferrer" title="GitHub 项目仓库"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8m12-8c0 8-12 2-12 8"/><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/></svg><span lang="en">GitHub</span></a>
+  </nav>
+</header>
+<main>
+  <div id="left">
+    <section class="card scene" aria-label="猫咪互动区">
+      <div id="play">
+        <div id="garden" aria-hidden="true">
+          <div class="halo"></div>
+          <div class="orb"></div>
+          <svg class="clouds" viewBox="0 0 960 220" preserveAspectRatio="none">
+            <defs>
+              <g id="puff">
+                <path d="M3 64Q-4 55 14 53Q9 40 29 39Q36 16 66 24Q84-12 119 4Q142 9 142 35Q176 25 182 48Q202 49 208 62Q193 70 125 67T3 64Z"/>
+                <path d="M67 78q58-6 144-4-30 6-144 4M-17 69q28-2 39 1-20 4-39-1"/>
+              </g>
+            </defs>
+            <g class="drift"><use href="#puff" transform="translate(235 53) scale(.85 .74)"/><use href="#puff" transform="translate(733 100) scale(.65 .54)"/></g>
+            <g class="drift slow"><use href="#puff" transform="translate(-72 111) scale(.96 .8)"/><use href="#puff" transform="translate(477 137) scale(.46 .38)"/><use href="#puff" transform="translate(914 49) scale(.89 .72)"/></g>
+          </svg>
+          <svg class="swifts" viewBox="0 0 110 48"><path d="M5 21q11-4 19 9 4-13 17-14M57 7q9-2 15 7 2-8 11-10M77 35q6-3 13 4 1-8 11-9"/></svg>
+          <svg class="pasture" viewBox="0 0 960 560" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="lawn" x2="0" y2="1"><stop stop-color="var(--lime)"/><stop offset="1" stop-color="var(--grass)"/></linearGradient>
+              <g id="trees">
+                <path d="M0 39V24Q1 6 18 19Q22 0 36 5Q47 4 47 16Q70 0 72 23Q85 15 90 33L89 39Z"/>
+              </g>
+              <g id="cypress">
+                <path fill="var(--stem)" d="m-2 1 1-58H2L3 1Z"/>
+                <path fill="var(--cypress)" d="M0-11C-25-11-13-94 0-96S24-12 0-11Z"/>
+                <path fill="var(--leaf)" d="M0-96Q-5-39 1-22C-16-27-10-88 0-96Z"/>
+                <path fill="none" stroke="var(--stem)" stroke-width="1.8" d="M0-8v-53M0-26l-6-8m6-5 7-10"/>
+              </g>
+              <g id="post">
+                <path d="M-6 0v-45l6-6 6 6V0" fill="var(--fence)"/>
+                <path d="M2 0v-46l4 1V0" fill="var(--fence-shade)"/>
+              </g>
+              <g id="railing"><path d="M-10-37h170v7H-10Zm0 18h170v7H-10Z" fill="var(--fence)"/>
+                <use href="#post"/><use x="50" href="#post"/><use x="100" href="#post"/><use x="150" href="#post"/>
+              </g>
+            </defs>
+            <path fill="var(--ridge)" d="M0 172Q80 159 152 196Q224 229 290 199Q344 173 404 187T556 206Q649 187 714 184Q773 178 823 194Q900 151 960 163V560H0Z"/>
+            <path fill="var(--far)" d="M0 217Q134 156 309 231Q470 289 642 221T960 205V560H0Z"/>
+            <g fill="var(--woods)">
+              <use href="#trees" transform="translate(-24 187) scale(1.4)"/><use href="#trees" transform="translate(94 203) scale(.8)"/>
+              <use href="#trees" transform="translate(290 217) scale(.75)"/><use href="#trees" transform="translate(350 228) scale(.6)"/>
+              <use href="#trees" transform="translate(570 210) scale(1.25)"/><use href="#trees" transform="translate(650 208)"/>
+              <use href="#trees" transform="translate(883 176) scale(1.6)"/>
+            </g>
+            <path fill="var(--hill)" d="M0 220Q99 195 266 222Q510 272 616 251Q801 195 960 224V560H0Z"/>
+            <g transform="translate(174 237)">
+              <use href="#cypress" transform="translate(-58 -2) scale(.68 .72)"/>
+              <use href="#cypress" transform="translate(-39 0) scale(.57 .53)"/>
+              <use href="#cypress" transform="translate(65 1) scale(.75 .94)"/>
+              <use href="#cypress" transform="translate(91 3) scale(.62 .68)"/>
+              <use href="#cypress" transform="translate(120 8) scale(.42 .48)"/>
+            </g>
+            <use href="#cypress" transform="translate(850 232) scale(.78 .83)"/>
+            <use href="#cypress" transform="translate(876 231) scale(.59 .64)"/>
+            <path fill="var(--sunlit)" d="M0 293Q254 245 426 273Q553 291 700 237Q860 198 960 254V560H0Z"/>
+            <path fill="var(--path)" d="M762 222c-16 22-142 28-140 55l112-5c-8-15 36-24 45-50Z"/>
+            <use href="#railing" transform="translate(17 253) rotate(-3) scale(.67 .69)"/>
+            <use href="#railing" transform="translate(302 251) rotate(4) scale(.62 .53)"/>
+            <use href="#railing" transform="translate(881 251) rotate(4) scale(.74 .63)"/>
+            <path fill="var(--middle)" d="M0 255C149 210 304 235 473 273S744 286 960 248V560H0Z"/>
+            <path fill="url(#lawn)" d="M0 290C220 233 326 292 533 288Q827 236 960 276V560H0Z"/>
+            <path opacity=".35" fill="var(--light)" d="M-46 332Q87 252 326 291T712 293Q614 320 438 314T-46 332M729 333q127-26 264-12v23q-117-24-264-11M133 447q97-30 287-21-100 1-287 21"/>
+            <path opacity=".38" fill="var(--middle)" d="M0 450q231 62 545 36T960 458V560H0Z"/>
+          </svg>
+          <svg class="windmill" viewBox="0 0 180 191">
+            <defs>
+              <g id="vane" stroke-linejoin="round">
+                <path d="M0-14 4-73 20-78 19-70 13-71 13-64 20-61 15-29Z" stroke="var(--fence-shade)" stroke-width="1.5" fill="var(--canvas)"/>
+                <path d="M0 0 3-81M2-40l14 4M3-56l15 3" fill="none" stroke="var(--wood)" stroke-width="2.5"/>
+              </g>
+            </defs>
+            <path fill="#426952" opacity=".2" d="M35 180q50-16 100-2 11 4 0 8H42q-22-2-7-6Z"/>
+            <path fill="var(--plaster)" d="m50 179 16-91 48-3 17 94Z"/>
+            <path d="M102 92h14l15 87H98Z" fill="var(--eave)"/>
+            <path fill="var(--tile)" d="M56 93q5-19 31-37l3-6 4 6q26 16 31 37Z"/>
+            <path d="M86 59Q68 76 68 89h27" stroke="#fff1c3" stroke-width="3" opacity=".36" fill="none"/>
+            <path d="M56 94q36 4 68-1" fill="none" stroke="var(--wood)" stroke-width="6" stroke-linecap="round"/>
+            <path fill="var(--wood)" d="M80 179v-19c0-16 21-16 21 0v19Z"/>
+            <g fill="var(--window)"><rect x="85" y="106" width="11" height="18" rx="4"/><rect x="69" y="131" width="8" height="13" rx="3"/><rect x="105" y="131" width="8" height="13" rx="3"/></g>
+            <g fill="var(--wood)" opacity=".8"><path d="M84 113h14v2H84Zm-15 23h8v2h-8Zm36 0h9v2h-9Z"/></g>
+            <path stroke="var(--tile)" stroke-width="4" stroke-linecap="round" opacity=".6" d="M63 163h4m-8 6h4m48-15h6"/>
+            <g transform="translate(90 86)"><g class="rotor"><use href="#vane"/><use href="#vane" transform="rotate(90)"/><use href="#vane" transform="rotate(180)"/><use href="#vane" transform="rotate(270)"/></g>
+            <circle r="8" fill="var(--tile)" stroke="var(--plaster)" stroke-width="3"/></g>
+            <path fill="var(--cypress)" d="M105 179q3-16 17-8 2-20 18-11 5-4 12 0 9 4 8 14l9 5Z"/>
+          </svg>
+          <svg class="garden-edge" viewBox="0 0 960 560" preserveAspectRatio="none">
+            <defs>
+              <g id="bush">
+                <path fill="var(--leafshade)" d="M-4 110Q-8 29 29 28Q35-4 61 2Q81 5 83 36Q113 29 118 56Q152 38 160 83Q188 64 203 105L211 115Z"/>
+                <path d="M8 85Q4 52 27 45Q34 16 54 18Q75 20 80 58Q88 49 99 54Q113 57 115 79Q139 57 152 81Q160 91 158 107H8Z" fill="var(--leaf)"/>
+                <g stroke="var(--leafshade)" stroke-linecap="round" stroke-width="3" fill="none">
+                  <path d="M46 97 47 43m0 20 15-10m-15 23L32 62M94 106l3-34m-1 16L84 78m52 27-2-19"/>
+                </g>
+              </g>
+              <g id="daisy">
+                <path d="M0 3C-10-28-26-9-7-3C-33-14-25 11-8 2C-28 7-8 23-3 7Q-3 31 5 15Q7 11 5 7C20 25 26 7 11 2C31 5 22-13 8-4C24-21 1-26 1-6Z" fill="var(--petal)"/>
+                <circle r="6.5" fill="#ffb542"/><circle cy="-2" cx="-1.5" r="3" fill="#ffda68"/>
+              </g>
+              <path id="tuft" d="m-5 0-4-6m9 6 1-10m4 8 4-5" fill="none" stroke="var(--blade)" stroke-width="3" stroke-linecap="round"/>
+              <g id="bouquet">
+                <path d="M3 39Q4 20 0 0" fill="none" stroke="var(--blade)" stroke-width="3"/>
+                <path d="M3 34Q-16 30-14 16 0 17 3 34M4 28Q5 16 23 13Q19 31 4 28" fill="var(--blade)"/>
+                <use href="#daisy"/>
+              </g>
+            </defs>
+            <use href="#bush" transform="translate(-55 226) scale(.87 .8)"/>
+            <use href="#bush" transform="translate(1013 197) scale(-1.03 .98)"/>
+            <use href="#bush" transform="translate(-12 474) scale(.92 1.08)"/>
+            <use href="#bush" transform="translate(991 465) scale(-1.29 1.25)"/>
+            <g class="blossoms">
+              <use href="#bouquet" transform="translate(31 473) rotate(-23) scale(.91)"/>
+              <use href="#bouquet" transform="translate(89 516) rotate(23) scale(.61)"/>
+              <use href="#bouquet" transform="translate(927 498) rotate(15) scale(1.03)"/>
+              <use href="#bouquet" transform="translate(860 540) rotate(-32) scale(.73)"/>
+              <use href="#bouquet" transform="translate(804 503) rotate(-5) scale(.43)"/>
+              <use href="#bouquet" transform="translate(183 511) rotate(-12) scale(.54)"/>
+              <use href="#daisy" transform="translate(925 266) scale(.46)"/>
+              <use href="#daisy" transform="translate(947 235) scale(.34)"/>
+            </g>
+            <g id="petals"></g>
+          </svg>
+          <div class="fireflies"></div>
+        </div>
+        <div id="grassland"></div>
+        <div id="world" aria-hidden="true"><canvas></canvas></div>
+        <div id="dot" hidden></div>
+        <div class="skybar">
+          <div id="coats" class="switch glass" role="group" aria-label="毛色">
+            <button data-coat="black" aria-pressed="true"><svg class="head" viewBox="0 0 43 43" aria-hidden="true"><use href="#face"/></svg>黑猫</button>
+            <button data-coat="orange" aria-pressed="false"><svg class="head" viewBox="0 0 43 43" aria-hidden="true"><use href="#ginger"/></svg>橘猫</button>
+          </div>
+          <div class="tools">
+            <button class="glass" id="night" aria-pressed="false" aria-label="夜晚场景" title="切换到夜晚">
+              <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/><path d="M17.5 3v6m-3-3h6"/></svg>
+              <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            </button>
+            <button class="glass" id="expand" aria-pressed="false" aria-label="放大场景" title="放大场景">
+              <svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+              <svg class="shrink-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="paper">
+          <div class="row">
+            <label for="pad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15-1 6 6-1L21 8a2 2 0 0 0 0-3l-2-2a2 2 0 0 0-3 0zM13 6l5 5M4 15l5 5"/></svg>草地便笺</label>
+            <button id="swap" title="把便笺移到另一边"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>换边</button>
+          </div>
+          <textarea id="pad" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="privacy" placeholder="在这里打字，小猫会跟着敲…"></textarea>
+          <div id="sim" hidden aria-hidden="true"></div>
+        </div>
+      </div>
+      <div id="bar">
+        <span id="badge"><i></i><span id="reaction">等你来玩</span>
+          <span id="key-beat" role="img" aria-label="本页按键反馈" title="每次按键亮一格，只显示节奏"><b></b><b></b><b></b></span>
+        </span>
+        <span id="why">移动鼠标逗猫，按住拖出毛线球</span>
+        <button id="show" class="primary" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7Z" fill="currentColor" stroke="none"/></svg><span>回放 10 秒</span></button>
+        <div id="progress" hidden></div>
+      </div>
+      <div class="gestures" role="group" aria-label="模拟鼠标手势">
+        <button data-gesture="stroke" title="摸摸猫咪"><svg viewBox="0 0 28 28"><path d="M6 16c-3-3-4 0-2 2l5 6q13 4 13-7l1-6c0-2-3-2-3 0l-1 3 1-7c.2-2-3-2-3 0l-1 6 1-9c0-2-3-2-3 0l-1 9V6c0-2-3-2-3 0l-1 13Z" fill="#ffdfaf"/><path d="M3.3 10 2 8m3 0V5"/></svg>轻抚</button>
+        <button data-gesture="dash" title="快速移动后停下"><svg viewBox="0 0 28 28"><path fill="#ffd16c" d="M17 2 6 16h7l-2 10 12-15h-8Z"/><path d="M5 7h4m10 14h5M2 11h4"/></svg>急停</button>
+        <button data-gesture="circle" title="画一圈，看看它怎么转晕"><svg viewBox="0 0 28 28"><path d="M6.5 9C1 18 11 26 20 21s4-18-6-18c-8 0-11 11-4 14 6 3 11-2 8-6q-3-3-5 0" stroke="#4d8890"/><path d="m3 12 3.5-3 1.4 4.5" stroke="#4d8890"/><path d="M20 19v7m-3.5-3.5h7" stroke="#e8a334"/></svg>画圈</button>
+        <button data-gesture="tap" title="连续点三下"><svg viewBox="0 0 28 28"><path fill="#ffb79b" d="m10 9 14 6-6 2 4 6-3 2-4-6-4 4Z"/><path d="M9 2v3M3 5l2 2M2 11h3m10-5 2-2"/></svg>连点</button>
+        <button data-gesture="drag" title="推一推毛线球"><svg viewBox="0 0 28 28"><circle cx="12" cy="13" r="9" fill="#ffcd64"/><path d="M4 10q11 1 15 9M3 14q8 0 12 7M12 4q-4 2-5 6m9-5q-4 3-5 6m8-3q-5 2-5 5m3 8q-1 5 5 2l4-2"/></svg>拖动</button>
+        <button data-gesture="slow" title="轻轻移动指针"><svg viewBox="0 0 28 28"><path fill="#bae1c2" d="M7 21C5 11 14 3 25 3l-1 6-5 2 4 1-3 5-5 .5 2 2.5q-5 3-10 1Z"/><path d="M3 25 19 9"/></svg>慢移</button>
+      </div>
+    </section>
+    <section class="card config" aria-label="互动设置">
+      <div class="row personality">
+        <h2>性格</h2>
+        <div class="switch" id="personalities" role="group" aria-label="性格"></div>
+        <label class="size"><span>体型</span><select id="size" aria-label="猫咪大小"><option value="0.8">小号</option><option value="1" selected>标准</option><option value="1.2">大号</option></select></label>
+      </div>
+      <p id="character"></p>
+      <div id="caps" class="row">
+        <h2>按键飘字</h2>
+        <div class="switch" id="cap-mode" role="group" aria-label="按键飘字位置">
+          <button data-fx="keys" aria-pressed="true">键盘</button>
+          <button data-fx="head" aria-pressed="false">头顶</button>
+          <button data-fx="off" aria-pressed="false">关闭</button>
+        </div>
+        <button id="cap-demo" aria-label="试敲 N I 空格" title="演示拼音按键，不会改动便笺">试敲 <kbd>N</kbd><kbd>I</kbd><kbd>空格</kbd></button>
+        <small id="cap-paused" hidden></small>
+      </div>
+      <details id="advanced">
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>陪写设置<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div id="writing" class="row">
+        <h2>陪写</h2>
+        <label><input type="checkbox" id="counts">只模拟次数</label>
+        <label title="关闭转晕，减少随机动作和打字特效"><input type="checkbox" id="quiet">安静模式</label>
+        <label title="关掉安静模式，写久了停下来，小猫可能会枕着键盘打盹"><input type="checkbox" id="leisure">休闲模式</label>
+      </div>
+      <p id="explain"></p>
+      <div class="row options">
+        <label>无输入框<select id="corner" aria-label="无法定位输入框时的坐席"><option value="auto" selected>就近坐下</option><option value="bl">左下角</option><option value="br">右下角</option><option value="tl">左上角</option><option value="tr">右上角</option></select></label>
+        <label><input type="checkbox" id="manual">手动朝向</label>
+        <div class="rotation"><input type="range" min="-180" max="180" value="-45" id="angle" aria-label="陪写朝向" title="拖动滑杆，转身试敲"><output id="degrees" for="angle">−45°</output></div>
+        <label><input type="checkbox" id="bones">显示骨架</label>
+      </div>
+      </details>
+    </section>
+    <p id="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>按键只在本页响应，便笺内容不会上传。共享屏幕时可关闭飘字。</p>
+  </div>
+  <div id="right">
+    <section class="card" id="library">
+      <div class="row"><h2><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><use href="#paw"/></svg>动作图鉴 <small id="count"></small></h2><button id="tour" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#playmark"/></svg><span>连续播放</span></button></div>
+      <div id="groups" class="switch" role="group" aria-label="动作分组"></div>
+      <template id="lucky">
+        <button class="lucky" title="从这组里随机挑一个动作">
+          <svg viewBox="0 0 90 76" aria-hidden="true">
+            <ellipse cx="45" cy="66" rx="20" ry="4" fill="#e2c881" opacity=".5" stroke="none"/>
+            <g transform="rotate(11 45 38)" stroke="#905b27" stroke-width="2">
+              <path d="m22 26 25-12 23 12-25 13Z" fill="#ffe9a9"/>
+              <path d="m22 26 23 13v25L22 51Z" fill="#ffd065"/>
+              <path d="M45 39 70 26v25L45 64Z" fill="#efa842"/>
+              <g fill="#79431b" stroke="none">
+                <ellipse cx="46" cy="26" rx="5" ry="3"/>
+                <ellipse cx="29" cy="37" rx="2.7" ry="3.3"/><ellipse cx="38" cy="52" rx="2.7" ry="3.3"/>
+                <ellipse cx="51" cy="52" rx="2.7" ry="3.3"/><ellipse cx="58" cy="45" rx="2.7" ry="3.3"/><ellipse cx="65" cy="38" rx="2.7" ry="3.3"/>
+              </g>
+            </g>
+            <path d="m19 17-5-6m12 3V7M13 23l-6-2M75 11v11m-5-5h10" stroke="#de992c" stroke-width="3"/>
+          </svg>随机一下
+        </button>
+      </template>
+      <div id="clips"></div>
+      <p id="tip"><span class="mouse-tip">悬停预览，</span>点一下让小猫表演。</p>
+    </section>
+    <section class="card stories">
+      <div class="row"><h2><svg class="film" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v10q0 2-2 2H5q-2 0-2-2ZM3 9l-1-4 18-3 1 4ZM8 4.5 6.5 8M15 3l-2 4" fill="#ffdb94"/><use href="#playmark" transform="translate(6 10) scale(.43)"/></svg>陪写小剧场</h2></div>
+      <div id="tricks">
+        <button data-trick="watch"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 15Q15-2 27 15 15 30 3 15Z" fill="#fffdf3"/><circle cx="17" cy="15" r="5" fill="#6c967e"/><path d="m22 18 1 14 4-4 4 5 3-2-4-5 5-1Z" fill="#ffb951"/></svg>一心二用</button>
+        <button data-trick="return"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="16" width="28" height="15" rx="3" fill="#fff9e8"/><path d="M9 21h1m4 0h1m4 0h1m4 0h2M13 26h10"/><path d="M28 13C25 3 12 3 9 11m-1-6 1 7 7-1"/></svg>刚收又拿</button>
+        <button data-trick="pillow"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 17c-3-7 3-6 5-4q8 2 14 0c4-3 8 0 5 5v8c3 7-2 7-5 4q-7-2-14 0c-4 3-8 0-5-5Z" fill="#fffbe9"/><path d="M13 21q2 2 4 0m3 0q2 2 4 0M17 8h4l-4 4h4M26 3h6l-6 6h6"/></svg>键盘枕头</button>
+        <button data-trick="shake"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M11 27q-2-3 4-8 4-3 7 1 6 6 2 8-2 2-6 0-5 2-7-1Z" fill="#f7af88"/><g fill="#f7af88"><ellipse cx="9" cy="17" rx="2.5" ry="3"/><ellipse cx="15" cy="12" rx="2.5" ry="3"/><ellipse cx="22" cy="12" rx="2.5" ry="3"/><ellipse cx="28" cy="17" rx="2.5" ry="3"/></g><path d="M3 14q0-6 6-9m18 0q6 3 6 9"/></svg>甩甩爪子</button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer style="text-align:center;font-size:12px;padding:18px 10px 8px;opacity:.82">
+基于 SpaceX-Vision/CatCursor · 猫咪动画 Bitan ·
+<a href="THIRD_PARTY_NOTICES.txt" style="color:inherit">素材说明</a> ·
+<a href="LICENSE.txt" style="color:inherit">项目许可</a>
+</footer>
+<dialog id="instructions" aria-labelledby="guide-title">
+  <div class="row">
+    <h2 id="guide-title"><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><use href="#paw"/></svg>怎么玩</h2>
+    <button id="close-guide" aria-label="关闭玩法说明" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <dl>
+    <dt>让小猫追着你跑</dt>
+    <dd>在草地上移动鼠标，按住拖出毛线球。绕一整圈再停下，看它会不会转晕。手机上可以直接试试下面的手势按钮。</dd>
+    <dt>请它一起写字</dt>
+    <dd>点一下草地便笺，小猫会走到旁边坐好。输入拼音时，键帽会从爪边飘起。点「换边」让它去另一侧。</dd>
+    <dt>看看它的小脾气</dt>
+    <dd>选一种性格，试试轻抚。点图鉴里的小猫就能指定动作。月亮可以切换夜景，放大后按 Esc 或点右上角就能退出。</dd>
+  </dl>
+  <button class="primary" id="guide-replay"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#playmark"/></svg>看 10 秒演示</button>
+</dialog>
+<script src="cat.js"></script>
+<script src="yarn.js"></script>
+<script src="life.js"></script>
+<script src="feel.js"></script>
+<script src="motion.js"></script>
+<script src="behavior.js"></script>
+<script src="keyboard3d.js"></script>
+<script src="key-fx.js"></script>
+<script src="typing.js"></script>
+<script src="desktop.js"></script>
+<script src="typing-input.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>

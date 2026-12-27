@@ -148,6 +148,12 @@
         const aspect=Math.min(1.18,Math.max(.25,w*560/(960*h)));
         $('garden').style.setProperty('--round-flower',aspect.toFixed(3));
         $('garden').style.setProperty('--plant-height',Math.sqrt(aspect).toFixed(3));
+        const bounds=area.getBoundingClientRect();
+        keyFx?.avoid?.([...area.querySelectorAll('.skybar > *')].map(node=>{
+            const box=node.getBoundingClientRect();
+            return {x:(box.left-bounds.left-2)/zoom,y:0,
+                w:(box.width+4)/zoom,h:(box.bottom-bounds.top+2)/zoom};
+        }));
         scale=+$('size').value;
     }
     function reveal() {

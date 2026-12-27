@@ -116,6 +116,12 @@
     function create() {
         let mode='off',epoch,index=0;
         const live=[];
+        let controls=[];
+        // The browser playground has two floating tool groups. Supply their
+        // bounds once on layout instead of reading the DOM on every frame.
+        function avoid(rects) {
+            controls=rects.map(({x,y,w,h})=>({x:x+w/2,y:y+h/2,w:w/2,h:h/2}));
+        }
         function clear(){live.length=0;index=0;}
         function configure(next,session) {
             const value=['keys','head'].includes(next)?next:'off';
@@ -135,7 +141,7 @@
             const head=CatRig.project(solved.head);
             const hx=p.x+head.x*p.scale,hy=p.y+head.y*p.scale;
             const rect=view.editor;
-            const occupied=[{x:hx,y:hy-2*p.scale,w:20*p.scale,h:23*p.scale}];
+            const occupied=[{x:hx,y:hy-2*p.scale,w:20*p.scale,h:23*p.scale},...controls];
             if (rect)occupied.push({x:rect.x+rect.w/2,y:rect.y+rect.h/2,w:rect.w/2,h:rect.h/2});
             for(let i=live.length-1;i>=0;i--) {
                 const item=live[i];
@@ -165,7 +171,7 @@
             }
         }
         const state=()=>({mode,active:live.length});
-        return {configure,emit,draw,clear,state,get active(){return live.length>0;}};
+        return {configure,emit,draw,clear,state,avoid,get active(){return live.length>0;}};
     }
     globalThis.CatKeyFX={create,fromEvent};
 })();

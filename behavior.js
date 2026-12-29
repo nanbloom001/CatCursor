@@ -1,5 +1,5 @@
-// The host owns pointer tracking, physics and the click hotspot. This layer
-// only replaces a pose, so a performance never delays a real mouse event.
+// The host owns pointer tracking, physics and the click hotspot. Gestures
+// may steer the visible cat but never move the real pointer.
 (() => {
     'use strict';
     const clips = {};
@@ -178,6 +178,7 @@
         let cooldown=0, nextIdle=0, nextNap=0, yawning=false, waking=false;
         let dragging=false, clicks=[], path=[], sprint=0, fastSince, pending, strokes=0, lastStroke=-Infinity;
         let slow=false, lastFast=-Infinity, bounds, reduced=false, sprintOrigin, checkLoop=false;
+        let runUp=false, heldBack=false, newTrail=false;
         function setQuiet(enabled) {
             if (!!enabled===reduced) return;
             reduced=!!enabled;
@@ -189,7 +190,11 @@
             }
         }
         function clearPath() {
-            path=[]; pending=null; sprint=0; fastSince=undefined; slow=checkLoop=false;
+            path=[]; pending=null; sprint=0; fastSince=undefined; slow=checkLoop=runUp=false;
+        }
+        function breakTrail() {
+            clearPath();
+            newTrail=true;
         }
         const setPersonality = key => {
             profile=Object.hasOwn(personalities,key)?personalities[key]:personalities.gentle;
@@ -221,14 +226,17 @@
             const choices=options.filter(id=>id!==lastID);
             return choices[Math.floor(random()*choices.length)];
         }
-        function interact(id,now) {
+        function interact(id,now,route) {
             play(id,now,'gesture');
+            if (route)action.route=route;
             clearPath();
-            cooldown=Math.max(cooldown,now+clips[id].duration*1000+500);
+            cooldown=Math.max(cooldown,now+(route?.duration??clips[id].duration*1000)+500);
         }
         function input(x,y,command,now,width,height,tracking=true) {
             bounds={width,height};
-            const old=lastInput;
+            runUp=false;
+            const old=newTrail?undefined:lastInput;
+            newTrail=false;
             lastInput={x,y,time:now};
             quietSince=now; nextIdle=now+1450; yawning=false;
             if (action) {
@@ -237,6 +245,10 @@
                 if (action.id==='chaseTail' && !command) return;
                 if (command || !action.anchor || action.kind!=='gesture' ||
                     Math.hypot(x-action.anchor.x,y-action.anchor.y)>14) endAction(now);
+                else if (action.route) {
+                    const route=action.route;
+                    route.correction={from:route.aim||route.dot,to:lastInput,start:(now-action.start)/route.duration};
+                }
             }
             dragging=command==='drag';
             if (reduced) return;
@@ -270,22 +282,28 @@
             // Wait for a stop before reacting to a sprint or a visit to an edge.
             // A real mouse often reports a few slow pixels before coming to rest.
             if (now-lastFast>160) { sprint=0; fastSince=undefined; }
-            if (dt>0 && dt<180 && dist/dt>.78) {
+            // After a rest the time since the previous sample mostly measures
+            // the rest itself. Count the first displacement, not that idle time.
+            if (dist>0 && dt>=0 && (dt>180 || dist>dt*.78)) {
                 if (!sprint) sprintOrigin=old;
-                fastSince??=old.time;
+                fastSince??=dt>180?now:old.time;
                 sprint+=dist; lastFast=now;
             }
             const edge=Math.min(x,y,width-x,height-y)<12;
+            const straight=sprint>0 && sprint>=1.05*(lastFast-fastSince) &&
+                Math.hypot(x-sprintOrigin.x,y-sprintOrigin.y)>sprint*.67;
             if (edge) pending='peek';
             else if (sprint>850 && lastFast-fastSince>550) pending='sulk';
-            else if (sprint>=210 && sprint>=1.05*(lastFast-fastSince) &&
-                     Math.hypot(x-sprintOrigin.x,y-sprintOrigin.y)>sprint*.67)
-                pending=profile.dash;
-            else pending=slow?'tilt':null;
+            else {
+                runUp=straight && sprint>144 && profile.dash==='pounce';
+                pending=straight && sprint>=210 ?profile.dash:slow?'tilt':null;
+            }
         }
-        function update(p,now,returning=false) {
+        function update(p,now,returning=false,visible=lastFrame) {
             quietSince??=now;
             const quiet=now-quietSince, sleeping=p.state==='sleep';
+            const wasHeld=heldBack;
+            heldBack=false;
             if (sleeping && previous!=='sleep') nextNap=now+1200;
             if (previous==='sleep' && p.state==='wake' && !dragging) waking=true;
             if (!reduced && waking && quiet>=180) {
@@ -298,17 +316,52 @@
                 action=null;
             }
             if (dragging || p.grip?.g>0 || p.state==='roll') action=null;
-            if (action && now-action.start>=clips[action.id].duration*1000) {
+            if (action && now-action.start>=(action.route?.duration??clips[action.id].duration*1000)) {
                 const follow=action.then;
                 action=null;
                 if (follow && quiet>200) play(follow,now,'gesture');
             }
-            if (!reduced && !dragging && !action && !p.grip?.g && !returning) {
+            const free=!reduced && !dragging && !action && !p.grip?.g;
+            if (free && runUp && visible?.scale && !returning &&
+                    ['run','walk','idle','sit','wake'].includes(p.state)) {
+                // A short pause is enough to read a landing target. Long,
+                // curved or incomplete trips are left to the ordinary chase.
+                const ready=pending==='pounce' && quiet>=50;
+                if (ready && checkLoop && endsInCircle(path)) {
+                    pending='circle';
+                    runUp=checkLoop=false;
+                } else {
+                    const route=CatMotion.landing(visible,lastInput,bounds);
+                    if (ready && (!route || route.travel<20 || quiet>450 || quietSince-lastFast>145)) {
+                        pending=null;
+                        runUp=false;
+                    } else if (ready && route.travel<=170) {
+                        interact('pounce',now,route);
+                    } else if (route && (pending==='pounce' || quiet<25)) {
+                        // Leave space for the last bound while the pointer is
+                        // braking. Never put the body behind its visible frame.
+                        const step=CatMotion.gap(visible,p);
+                        const reserve=44*CatClips.tools.ss(144,210,sprint);
+                        const limit=Math.max(0,route.travel-reserve)*visible.scale;
+                        if (step>limit) {
+                            p.x=visible.x+(p.x-visible.x)*limit/step;
+                            p.y=visible.y+(p.y-visible.y)*limit/step;
+                            heldBack=true;
+                        }
+                    }
+                }
+            }
+            // A click or grab can arrive between braking and takeoff. Give it
+            // the pose immediately, easing only the remaining ground distance.
+            if (wasHeld && !heldBack && !fade && !action && !returning && visible)
+                fade={from:visible,start:now-8,duration:115,positionOnly:true};
+            if (free && !action && !returning) {
                 if (checkLoop && quiet>=220) {
                     if (endsInCircle(path)) pending='circle';
                     checkLoop=false;
                 }
-                if (pending && quiet>=(pending==='tilt'?330:220) && now>=cooldown &&
+                if (pending && !(pending==='pounce' && p.scale) &&
+                    quiet>=(pending==='tilt'?330:220) && now>=cooldown &&
                     ['run','walk','idle','sit','wake'].includes(p.state)) {
                     if (pending==='stroke') {
                         strokes=now-lastStroke<6500 ? strokes+1 : 1;
@@ -331,7 +384,9 @@
                     }
                 }
             }
-            if (action) {
+            if (action?.route) {
+                CatMotion.fly(p,action.route,(now-action.start)/action.route.duration);
+            } else if (action) {
                 const {id,start,from,then}=action;
                 const seconds=(now-start)/1000, duration=clips[id].duration;
                 const spin=id==='chaseTail';
@@ -382,7 +437,7 @@
                 const a=fade.from;
                 if (u===1 || p.state==='spinFall') fade=null;
                 else {
-                    p.pose=CatPose.lerp(a.pose,p.pose,t);
+                    if (!fade.positionOnly) p.pose=CatPose.lerp(a.pose,p.pose,t);
                     p.x=a.x+(p.x-a.x)*t;
                     p.y=a.y+(p.y-a.y)*t;
                 }
@@ -391,7 +446,8 @@
             lastFrame={...p};
             return p;
         }
-        return {input,update,play,setPersonality,setQuiet,
+        return {input,update,play,setPersonality,setQuiet,breakTrail,
+            get leaping(){return !!action?.route;},
             get locked(){return action?.id==='chaseTail';},
             get spinStage(){
                 if (action?.id!=='chaseTail') return;
@@ -468,8 +524,12 @@
                 priorityUntil=now+(command==='drop'?40:160);
             }
             if (moved || command) {
+                const airborne=moods.leaping;
                 const near=!blend?.returning || CatMotion.gap(last,point)<80*view.scale;
-                moods.input(x,y,command,now,view.width,view.height,near);
+                moods.input(x,y,command,now,view.width,view.height,near && !resized);
+                // If the target escapes, leave from the visible body, even if
+                // the underlying controller has already caught the new dot.
+                if (airborne && !moods.leaping && !command && !dragging)resume();
             }
             if (moods.locked || parked) return;
             // The pointer controller may be hundreds of points ahead of the
@@ -530,7 +590,7 @@
                 p.pose.root.yaw=parked.yaw;
             }
             p.hotspot=point;
-            moods.update(p,now,!!blend);
+            moods.update(p,now,!!blend,last);
             if (locked && !moods.locked) {
                 // Resume from the recovered pose. Only the latest destination
                 // is relevant; traversing buffered mouse paths would retrigger.
@@ -574,6 +634,7 @@
             status:()=>typing?.status(last)??{state:'follow',active:false,open:0,
                 x:last?.x??0,y:last?.y??0,yaw:last?.pose.root.yaw??0},
             get typing(){return typing;},
+            get settling(){return !!blend && !parked;},
             get returning(){return !!blend && !parked && blend.travel>3;},
             get cat(){return controller;},get behavior(){return moods;}};
     }

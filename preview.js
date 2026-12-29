@@ -320,7 +320,13 @@
         if (drag) { drag=false; feed(lastPoint,'drop'); }
     }
     ground.onpointerup=ground.onpointercancel=ground.onlostpointercapture=release;
-    ground.onpointerleave=()=>{dot.hidden=true;};
+    // A new visit to the grass must not count the distance travelled outside.
+    ground.onpointerenter=()=>{if (!simulation) scene.behavior?.breakTrail();};
+    ground.onpointerleave=()=>{
+        if (simulation) return;
+        scene.behavior?.breakTrail();
+        dot.hidden=true;
+    };
     ground.oncontextmenu=e=>e.preventDefault();
     ground.addEventListener('wheel',e=>{
         if (e.ctrlKey || drag) return;
@@ -405,14 +411,26 @@
         reveal(); reset(false);
         select(gestures,button);
         const name=button.dataset.gesture;
-        const duration={stroke:950,dash:180,circle:1050,tap:450,drag:1350,slow:820}[name];
+        const duration={stroke:950,dash:3500,circle:1050,tap:450,drag:1350,slow:820}[name];
         const right=!area.classList.contains('flip');
         const x=name==='circle'?width()*(right?.67:.33):width()/2-12, y=height()*.73;
-        let taps=0;
+        let taps=0, ready;
         function step(ms) {
             const t=ms/duration;
             if (name==='stroke') feed({x:x+38*Math.sin(4*Math.PI*t),y:y-22});
-            if (name==='dash') feed({x:x-108+224*t,y});
+            if (name==='dash') {
+                // Let the cat arrive at the start before sweeping the dot.
+                // Hold it at the destination until both paws have landed.
+                if (ms>=250 && ready===undefined && !scene.settling) {
+                    ready=ms;
+                    simulation.duration=ms+1090;
+                }
+                const w=width(), edge=Math.min(46,w*.09);
+                const span=Math.min(315,w-edge*2);
+                const travel=ready===undefined?0:Math.min(1,(ms-ready)/178);
+                const end=w-edge-span*(1-travel);
+                feed({x:right?end:w-end,y:height()*.85});
+            }
             if (name==='circle') feed({x:x+62*Math.cos(2*Math.PI*t),y:y-20+53*Math.sin(2*Math.PI*t)});
             if (name==='slow') feed({x:x-30+60*t,y});
             if (name==='tap' && taps<3 && t>=taps/3) { feed({x,y},'left'); taps++; }
@@ -564,6 +582,7 @@
         composing=false;
         interrupt();
         context('none');
+        scene.behavior?.breakTrail();
         dot.hidden=true;
     });
     window.addEventListener('focus',syncContext);
@@ -589,6 +608,7 @@
         }
         if (!simulation?.replay) {
             const message=simulation?.trial?'试敲 N、I、空格，便笺内容保持不变':
+                scene.behavior?.leaping?'前爪扑向红点，移开鼠标就会接着追':
                 id==='spinFall' || id==='recover' ? '等它站稳，再接着追红点':
                 id==='chaseTail'?'绕了一圈，发现自己的尾巴':
                 id==='approach'?'找个空位，走过去坐好':
@@ -608,8 +628,9 @@
     reset();
     options();
     // Demo links play the existing sample once. Ordinary visits stay interactive.
-    if (location.hash==='#demo' && !minimalMotion.matches) {
-        startReplay();
+    if (!minimalMotion.matches) {
+        if(location.hash==='#demo')startReplay();
+        if(location.hash==='#pounce')simulate(gestures.querySelector('[data-gesture="dash"]'));
     }
     requestAnimationFrame(observe);
 })();

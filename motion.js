@@ -102,5 +102,63 @@
         p.root.yaw=m.yaw+(m.handoff||0)*CatPose.wrap(destination.root.yaw-m.yaw);
         return p;
     }
-    globalThis.CatMotion={heading,gap,turn,start,advance,blend};
+    // The authored pounce includes a short local lunge for the gallery. A
+    // chase replaces that displacement with the actual trip across the floor.
+    // Measure the reach once from the two solved paws, including their height.
+    const contact=.66, release=.75;
+    let reach;
+    function landing(from,dot,bounds) {
+        if (!reach) {
+            const pose=CatFeel.pounce(contact);
+            pose.root.x=pose.root.z=0;
+            const {legFL:a,legFR:b}=CatRig.solve(pose);
+            reach={forward:(a.paw.z+b.paw.z)/2,
+                up:(a.paw.y+b.paw.y)*Math.cos(CatRig.ELEVATION)/2};
+        }
+        const s=from.scale;
+        const yaw=heading(from,{x:dot.x,y:dot.y+reach.up*s});
+        const x=dot.x-Math.sin(yaw)*s*reach.forward;
+        const y=dot.y-(Math.cos(yaw)*sin*reach.forward-reach.up)*s;
+        // When the dot is already under the paws, never back up just to jump.
+        if ((x-from.x)*(dot.x-from.x)+(y-from.y)*(dot.y-from.y)<=0 ||
+            x<24*s || x>bounds.width-24*s || y<76*s || y>bounds.height-10*s) return;
+        const travel=Math.hypot(x-from.x,y-from.y)/s;
+        return {from,x,y,yaw,travel,dot,duration:clamp(420+1.4*travel,460,680)};
+    }
+
+    function fly(p,route,t) {
+        const {from,x,y,yaw}=route;
+        const pose=CatFeel.pounce(t);
+        pose.root.x=pose.root.z=0;
+        pose.root.yaw=yaw;
+        pose.head.yaw=0;
+        // Compress, push off, plant the forepaws, then give the live chase
+        // controller its normal standing clearance as the legs retract.
+        const enter=ease(t/.20), move=ease((t-.12)/(contact-.12));
+        const settle=ease((t-release)/(1-release));
+        // Small shifts steer the remaining flight without changing the
+        // cancellation radius or waiting for the first paw contact frame.
+        if (route.correction) {
+            const {from:a,to:b,start}=route.correction;
+            const k=ease((t-start)/clamp(contact-start,.08,.16));
+            route.aim={x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k};
+        }
+        const aim=route.aim||route.dot;
+        const px=from.x+(x-from.x+aim.x-route.dot.x)*move;
+        const py=from.y+(y-from.y+aim.y-route.dot.y)*move;
+        p.x=px+(p.x-px)*settle;
+        p.y=py+(p.y-py)*settle;
+        p.pose=enter<1?CatPose.lerp(from.pose,pose,enter):
+            settle>0?CatPose.lerp(pose,p.pose,settle):pose;
+        // Squash shortens the torso on touchdown. Compensate at the paws so
+        // they hold the dot while the chest sinks and the back legs settle.
+        if (t>.61 && t<.83) {
+            const plant=ease((t-.61)/.05)*(1-ease((t-release)/.08));
+            const legs=CatRig.solve(p.pose);
+            const l=CatRig.project(legs.legFL.paw),r=CatRig.project(legs.legFR.paw);
+            p.x+=(aim.x-p.x-(l.x+r.x)*p.scale/2)*plant;
+            p.y+=(aim.y-p.y-(l.y+r.y)*p.scale/2)*plant;
+        }
+    }
+    globalThis.CatMotion={heading,gap,turn,start,advance,blend,landing,fly};
 })();
